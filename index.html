@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Valentine</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            width: 360px;
+            z-index: 2;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            margin-bottom: 25px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+        }
+
+        #yesBtn {
+            background: #ff4d6d;
+            color: white;
+        }
+
+        #noBtn {
+            background: #ccc;
+            color: black;
+        }
+
+        .message {
+            display: none;
+            font-size: 22px;
+            margin-top: 25px;
+            color: #ff4d6d;
+            font-weight: bold;
+        }
+
+        /* 🎊 Confetti style */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: red;
+            top: -10px;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 🎵 Romantic background music -->
+    <audio autoplay loop>
+        <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_9cde69a4f0.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="card">
+
+        <h1>Will you be my Valentine? 💖</h1>
+
+        <div class="buttons">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+
+        <div class="message" id="message">
+            Your lovely boyfriend,<br>Gopendra ❤️
+        </div>
+
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById("yesBtn");
+        const noBtn = document.getElementById("noBtn");
+        const message = document.getElementById("message");
+
+        function launchConfetti() {
+            for (let i = 0; i < 120; i++) {
+                const confetti = document.createElement("div");
+                confetti.classList.add("confetti");
+
+                const colors = ["#ff4d6d", "#ffc2d1", "#ff758f", "#ffd6e0", "#ff9aa2"];
+                confetti.style.backgroundColor =
+                    colors[Math.floor(Math.random() * colors.length)];
+
+                confetti.style.left = Math.random() * 100 + "vw";
+                confetti.style.animationDuration = Math.random() * 2 + 3 + "s";
+
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+
+        function showMessage() {
+            yesBtn.style.display = "none";
+            noBtn.style.display = "none";
+            message.style.display = "block";
+            launchConfetti();
+        }
+
+        // Both buttons lead to celebration 🎉
+        yesBtn.addEventListener("click", showMessage);
+        noBtn.addEventListener("click", showMessage);
+    </script>
+
+</body>
+
+</html>
